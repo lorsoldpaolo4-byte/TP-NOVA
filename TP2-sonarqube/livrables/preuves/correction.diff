@@ -1,0 +1,26 @@
+diff --git a/vulnerabilities/SQLi.py b/vulnerabilities/SQLi.py
+index 6cca8d5..17e29f4 100644
+--- a/vulnerabilities/SQLi.py
++++ b/vulnerabilities/SQLi.py
+@@ -19,13 +19,16 @@ def sqli_low(username, password):
+         return "User Exists"
+ 
+     try:
+-        stmt = "SELECT userid, username FROM users WHERE username='%s' AND password='%s'" \
+-               % (str(username), str(password))
++        # Correctif TP2 NOVA SERVICES : requête paramétrée.
++        # La structure SQL est fixe ; username et password sont transmis
++        # au pilote SQLite comme des valeurs (marqueur ?), jamais comme du SQL.
++        stmt = "SELECT userid, username FROM users WHERE username = ? AND password = ?"
+ 
+-        result = cur.execute(stmt)
++        result = cur.execute(stmt, (str(username), str(password)))
+ 
+-    except sqlite3.OperationalError as e:
+-        return e
++    except sqlite3.Error:
++        # Ne pas renvoyer le message SQL détaillé à l'utilisateur.
++        return "Erreur lors de la requête"
+ 
+     return result.fetchall()
+ 

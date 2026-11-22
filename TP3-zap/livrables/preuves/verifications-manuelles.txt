@@ -1,0 +1,48 @@
+# Vérifications manuelles - 2026-11-15 18:16 - cible https://localhost:5001 (laboratoire local)
+
+## 1. En-têtes de la page d'accueil
+$ curl -skI https://localhost:5001/
+HTTP/1.0 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Length: 2709
+Server: Werkzeug/2.0.3 Python/3.6.15
+Date: Sun, 15 Nov 2026 17:16:47 GMT
+
+## 2. POST /login avec un compte inexistant
+$ curl -sk -X POST -d "username=zaptest&password=x" https://localhost:5001/login
+HTTP 500
+Extraits de la réponse :
+<title>TypeError: 'NoneType' object is not subscriptable // Werkzeug Debugger
+File "/app/app.py", line 67
+File "/app/helper/db_manager.py", line 45
+File "/usr/local/lib/python3.6/site-packages/flask/_compat.py", line 39
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 1821
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 1867
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 1936
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 1950
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 1952
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 2447
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 2450
+File "/usr/local/lib/python3.6/site-packages/flask/app.py", line 2464
+SECRET = "████ (masqué)"
+SELECT username, password FROM users WHERE username = ?", (username,))
+TypeError
+TypeError: 'NoneType' object is not subscriptable
+class="line current">
+dbm.check_login(username=username, password=password):
+
+## 3. Débogueur Werkzeug exposé
+$ curl -sk "https://localhost:5001/login?__debugger__=yes&cmd=resource&f=debugger.js" | head -c 120
+HTTP 200
+EVALEX = true
+SECRET = "████ (masqué)"
+
+## 4. URL /app/app.py découverte par ZAP
+HTTP 404
+
+## 5. Certificat TLS
+subject= /C=IN/ST=UK/L=DDN/O=Hacked!/OU=TIWAP Inc/CN=TIWAP/emailAddress=tiwap@tiwap.com
+issuer= /C=IN/ST=UK/L=DDN/O=Hacked!/OU=TIWAP Inc/CN=TIWAP/emailAddress=tiwap@tiwap.com
+notBefore=Sep  1 11:29:17 2021 GMT
+notAfter=Sep  1 11:29:17 2022 GMT
+curl: (60) SSL certificate problem: self signed certificate

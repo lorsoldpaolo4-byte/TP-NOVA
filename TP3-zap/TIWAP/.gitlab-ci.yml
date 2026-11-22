@@ -1,0 +1,56 @@
+# TP3 NOVA SERVICES - DAST avec OWASP ZAP (Baseline Scan, passif)
+# Prérequis : runner GitLab autorisé à utiliser Docker-in-Docker (mode privilégié).
+# L'application vulnérable n'est démarrée que dans le job, sur le réseau Docker
+# du runner : elle n'est jamais publiée.
+# Pipeline enfant déclenché par le .gitlab-ci.yml racine du dépôt TP-NOVA.
+
+stages:
+  - dast
+
+dast_zap:
+  stage: dast
+  image: docker:27
+  services:
+    - name: docker:27-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+    ZAP_TARGET: https://app:5000
+  rules:
+    # Scan à chaque changement sur main et dans les merge requests
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_MERGE_REQUEST_IID
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  before_script:
+    - cd TP3-zap/TIWAP
+    - docker compose version
+    - mkdir -p reports && chmod 777 reports   # ZAP s'exécute avec l'utilisateur zap (uid 1000)
+  script:
+    - docker compose up -d --build app db zap
+    # Attendre que TIWAP réponde (2 minutes maximum), vu depuis le réseau Compose
+    - |
+      for i in $(seq 1 24); do
+        if docker compose exec -T zap curl -sk -o /dev/null "$ZAP_TARGET"; then echo "TIWAP prêt"; break; fi
+        echo "Attente de TIWAP ($i/24)"; sleep 5
+      done
+    - docker compose exec -T zap curl -sk -o /dev/null "$ZAP_TARGET"
+    # Code de sortie ZAP : 0 = rien, 1 = au moins un FAIL, 2 = au moins un WARN, 3 = erreur.
+    # Les WARN ne bloquent pas le pipeline (alertes à qualifier) ; FAIL et erreurs le bloquent.
+    - |
+      set +e
+      docker compose exec -T zap zap-baseline.py -t "$ZAP_TARGET" -m 2 -r zap-report.html -J zap-report.json
+      rc=$?
+      set -e
+      echo "Code de sortie ZAP : $rc"
+      if [ "$rc" -eq 1 ] || [ "$rc" -eq 3 ]; then exit 1; fi
+  after_script:
+    - cd TP3-zap/TIWAP
+    - docker compose logs --tail=100 app > reports/app.log 2>&1 || true
+    - docker compose down -v || true
+  artifacts:
+    when: always
+    name: "zap-$CI_COMMIT_SHORT_SHA"
+    paths:
+      - TP3-zap/TIWAP/reports/
+    expire_in: 30 days

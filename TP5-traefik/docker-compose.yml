@@ -1,0 +1,146 @@
+name: tp5-traefik
+
+# Durcissement commun des applications Nginx : image non privilégiée
+# (utilisateur nginx, port interne 8080), système de fichiers en lecture seule,
+# capacités Linux supprimées, aucune élévation de privilèges.
+x-nginx: &nginx
+  image: nginxinc/nginx-unprivileged:stable
+  read_only: true
+  tmpfs:
+    - /tmp
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+
+services:
+  traefik:
+    # Énoncé : v3.5.2. Incompatible avec Docker Engine 29 (API minimale 1.44) :
+    # le provider Docker échoue en « 400 Bad Request ». Version récente retenue.
+    image: traefik:v3.7.19
+    container_name: traefik-1
+
+    ports:
+      - "80:80"
+      - "443:443"
+      # Dashboard et API : machine locale uniquement
+      - "127.0.0.1:8080:8080"
+
+    volumes:
+      # Sensible même en :ro (voir compte rendu) ; jamais monté dans les applications
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./config/traefik.yaml:/etc/traefik/traefik.yaml:ro
+      - ./config/dynamic:/etc/traefik/dynamic:ro
+      - ./certs/localhost.crt:/certs/localhost.crt:ro
+      - ./certs/localhost.key:/certs/localhost.key:ro
+      - ./secrets/app3.htpasswd:/secrets/app3.htpasswd:ro
+
+    command:
+      - "--configFile=/etc/traefik/traefik.yaml"
+
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+
+    networks:
+      - frontend
+      - app3-net
+
+    restart: unless-stopped
+
+  # Application principale, instance A
+  app1:
+    <<: *nginx
+    container_name: nginx-app1
+    volumes:
+      - ./app1:/usr/share/nginx/html:ro
+    labels: &app1-labels
+      - "traefik.enable=true"
+      # HTTP : uniquement une redirection vers HTTPS
+      - "traefik.http.routers.app1.rule=Host(`app1.localhost`)"
+      - "traefik.http.routers.app1.entrypoints=web"
+      - "traefik.http.routers.app1.middlewares=redirect-to-https@file"
+      # HTTPS : en-têtes de sécurité + limitation de débit
+      - "traefik.http.routers.app1-secure.rule=Host(`app1.localhost`)"
+      - "traefik.http.routers.app1-secure.entrypoints=websecure"
+      - "traefik.http.routers.app1-secure.tls=true"
+      - "traefik.http.routers.app1-secure.middlewares=security-headers@file,rate-limit@file"
+      - "traefik.http.routers.app1-secure.service=app1"
+      # Service partagé par app1 et app1b, avec contrôle de santé actif
+      - "traefik.http.services.app1.loadbalancer.server.port=8080"
+      - "traefik.http.services.app1.loadbalancer.healthcheck.path=/"
+      - "traefik.http.services.app1.loadbalancer.healthcheck.interval=5s"
+      - "traefik.http.services.app1.loadbalancer.healthcheck.timeout=2s"
+    networks:
+      - frontend
+
+  # Application principale, instance B (mêmes labels : même router, même service)
+  app1b:
+    <<: *nginx
+    container_name: nginx-app1b
+    volumes:
+      - ./app1b:/usr/share/nginx/html:ro
+    labels: *app1-labels
+    networks:
+      - frontend
+
+  # Deuxième application publique
+  app2:
+    <<: *nginx
+    container_name: nginx-app2
+    volumes:
+      - ./app2:/usr/share/nginx/html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.app2.rule=Host(`app2.localhost`)"
+      - "traefik.http.routers.app2.entrypoints=web"
+      - "traefik.http.routers.app2.middlewares=redirect-to-https@file"
+      - "traefik.http.routers.app2-secure.rule=Host(`app2.localhost`)"
+      - "traefik.http.routers.app2-secure.entrypoints=websecure"
+      - "traefik.http.routers.app2-secure.tls=true"
+      - "traefik.http.routers.app2-secure.middlewares=security-headers@file,rate-limit@file"
+      - "traefik.http.routers.app2-secure.service=app2"
+      - "traefik.http.services.app2.loadbalancer.server.port=8080"
+    networks:
+      - frontend
+
+  # Troisième application, PRIVÉE : authentification obligatoire, réseau séparé.
+  # Elle n'est pas sur « frontend » : app1/app2 ne peuvent pas la joindre.
+  app3:
+    <<: *nginx
+    container_name: nginx-app3
+    volumes:
+      - ./app3:/usr/share/nginx/html:ro
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=tp5-app3"
+      - "traefik.http.routers.app3.rule=Host(`app3.localhost`)"
+      - "traefik.http.routers.app3.entrypoints=web"
+      - "traefik.http.routers.app3.middlewares=redirect-to-https@file"
+      - "traefik.http.routers.app3-secure.rule=Host(`app3.localhost`)"
+      - "traefik.http.routers.app3-secure.entrypoints=websecure"
+      - "traefik.http.routers.app3-secure.tls=true"
+      - "traefik.http.routers.app3-secure.middlewares=auth-app3@file,security-headers@file,rate-limit@file"
+      - "traefik.http.routers.app3-secure.service=app3"
+      - "traefik.http.services.app3.loadbalancer.server.port=8080"
+    networks:
+      - app3-net
+
+  # Test du critère d'acceptation : un conteneur SANS traefik.enable=true
+  # ne doit recevoir aucune route, même s'il est sur le réseau frontend.
+  interne:
+    <<: *nginx
+    container_name: nginx-interne
+    labels:
+      - "traefik.http.routers.interne.rule=Host(`interne.localhost`)"
+    networks:
+      - frontend
+
+networks:
+  frontend:
+    external: true
+  # Réseau dédié à l'application privée, sans accès Internet
+  app3-net:
+    name: tp5-app3
+    internal: true

@@ -1,0 +1,9 @@
+# Écart avec l'énoncé : Traefik v3.5.2 incompatible avec Docker Engine 29
+# Docker : Engine 29.1.3, API 1.52, API minimale acceptée 1.44
+
+Avec traefik:v3.5.2 et le provider Docker activé, les journaux montrent en boucle :
+ERR pkg/provider/docker/pdocker.go:85 > Failed to retrieve information of the docker client and server host error="Error response from daemon: API returned a 400 (Bad Request) but provided no error-message" providerName=docker
+Conséquence : aucun router Docker créé, curl http://app1.localhost -> 404 page not found.
+
+Essai 1 : variable DOCKER_API_VERSION=1.44 sur le conteneur Traefik -> sans effet, même erreur.
+Correction retenue : image traefik:v3.7.19 (dernière v3 publiée) -> provider Docker connecté, 0 erreur, routage fonctionnel.

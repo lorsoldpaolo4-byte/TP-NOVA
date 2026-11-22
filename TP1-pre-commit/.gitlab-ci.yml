@@ -1,0 +1,72 @@
+# CI NOVA SERVICES - reprend les contrôles des hooks locaux.
+# Un hook local peut être contourné (git -c core.hooksPath=/dev/null commit) :
+# la CI refait donc les contrôles et doit être rendue obligatoire
+# par la protection de la branche main (Settings > Repository > Protected branches
+# + Settings > Merge requests > "Pipelines must succeed").
+#
+# Pipeline enfant déclenché par le .gitlab-ci.yml racine du dépôt TP-NOVA :
+# chaque job se place d'abord dans TP1-pre-commit/.
+
+stages:
+  - qualite
+  - securite
+  - tests
+
+default:
+  image: python:3.12-slim
+  before_script:
+    - cd TP1-pre-commit
+    - python -m pip install --no-cache-dir -r requirements-dev.txt
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PRE_COMMIT_HOME: "$CI_PROJECT_DIR/.cache/pre-commit"
+
+cache:
+  key:
+    files:
+      - TP1-pre-commit/.pre-commit-config.yaml
+  paths:
+    - .cache/pre-commit
+
+# Tous les hooks sur tous les fichiers, exactement comme en local.
+pre-commit:
+  stage: qualite
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq --no-install-recommends git > /dev/null
+    - cd TP1-pre-commit
+    - python -m pip install --no-cache-dir -r requirements-dev.txt
+  script:
+    # pre-commit travaille à la racine d'un dépôt Git : on recrée un dépôt local
+    # limité au TP1 pour rejouer les hooks exactement comme en local.
+    - git init -q && git add -A
+    - pre-commit run --all-files --show-diff-on-failure
+
+bandit:
+  stage: securite
+  script:
+    - bandit -r . -ll -x ./.venv,./.cache -f json -o bandit-report.json || (bandit -r . -ll -x ./.venv,./.cache && exit 1)
+  artifacts:
+    when: always
+    paths:
+      - TP1-pre-commit/bandit-report.json
+    expire_in: 30 days
+
+pip-audit:
+  stage: securite
+  script:
+    - pip-audit -r requirements.txt --format json --output pip-audit-report.json || (pip-audit -r requirements.txt && exit 1)
+  artifacts:
+    when: always
+    paths:
+      - TP1-pre-commit/pip-audit-report.json
+    expire_in: 30 days
+
+pytest:
+  stage: tests
+  script:
+    - pytest -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: TP1-pre-commit/report.xml

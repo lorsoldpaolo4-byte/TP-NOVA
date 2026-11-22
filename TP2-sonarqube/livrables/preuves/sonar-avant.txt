@@ -1,0 +1,44 @@
+== Mesures
+  bugs: 5
+  reliability_rating: 3.0
+  code_smells: 16
+  security_rating: 5.0
+  ncloc: 2367
+  vulnerabilities: 31
+  security_hotspots: 0
+  sqale_rating: 1.0
+
+== Problèmes de sécurité ouverts : 31
+  acf9f2f6-798a-4efc-bf71-484c72c1f384 | python:S2092 | LOW | app.py:848 | Make sure creating this cookie without the "secure" flag is safe.
+  ccf7f042-7934-4a78-a355-f0902dc3dcaf | python:S3330 | LOW | app.py:848 | Make sure creating this cookie without the "HttpOnly" flag is safe.
+  01a061a9-b083-4c80-b468-8adc7990a2c3 | python:S3330 | LOW | app.py:880 | Make sure creating this cookie without the "HttpOnly" flag is safe.
+  7945fe16-fdb4-4def-b7eb-6a390532faca | python:S2092 | LOW | app.py:880 | Make sure creating this cookie without the "secure" flag is safe.
+  c5f26a71-98fe-4572-9350-f5be31542cdf | python:S3330 | LOW | app.py:898 | Make sure creating this cookie without the "HttpOnly" flag is safe.
+  e0e4e301-e3dd-424e-a259-7338a6312e08 | python:S2092 | LOW | app.py:898 | Make sure creating this cookie without the "secure" flag is safe.
+  2a22f758-6b06-419f-8838-13504bc4b7dc | python:S5659 | HIGH | helper/auth.py:39 | Don't use a JWT token without verifying its signature.
+  e73d71aa-9ed8-4fe8-a3e1-673dc9099380 | python:S4790 | HIGH | vulnerabilities/SQLi.py:151 | Make sure that hashing data is safe here.
+  ec754c8d-7fb2-4557-aeab-c3a86a02ebba | docker:S6471 | LOW | Dockerfile:1 | The "python" image runs with "root" as the default user. Make sure it is safe here.
+  60bd3a67-b05e-4970-96c9-1d9ac5d8a279 | python:S4507 | LOW | app.py:913 | Make sure this debug feature is deactivated before delivering the code in production.
+  bb1e2aa5-6e92-4ba2-800a-9df7a76d3313 | python:S8392 | BLOCKER | app.py:913 | Avoid binding the application to all network interfaces.
+  ec20f248-6d24-47a5-812e-ae2c1168ec4f | javascript:S2068 | MEDIUM | init-db.js:8 | Review this potentially hard-coded password.
+  2d674744-e369-4091-a97d-5b84c641a129 | javascript:S2068 | MEDIUM | init-db.js:12 | Review this potentially hard-coded password.
+  9c773c7b-d4f2-4698-a5b7-c0e5cebbd8fb | python:S4830 | HIGH | app.py:731 | Enable server certificate validation on this SSL/TLS connection.
+  3aaf3111-4dc8-45df-acae-8da5a009850b | python:S4830 | HIGH | app.py:723 | Enable server certificate validation on this SSL/TLS connection.
+  a7b69a09-6f23-49b8-90dd-4d7339192d55 | python:S4830 | HIGH | app.py:728 | Enable server certificate validation on this SSL/TLS connection.
+  05e312a6-7202-478f-be93-bc09cce5713b | python:S4790 | HIGH | helper/mongodb_manager.py:45 | Make sure that hashing data is safe here.
+  d3c51e58-c063-4596-9732-57905267ecad | python:S2068 | MEDIUM | helper/mongodb_manager.py:68 | "password" detected here, review this potentially hard-coded credential.
+  40939ae9-b8a2-43bb-afda-a91aa33e5719 | python:S2068 | MEDIUM | helper/mongodb_manager.py:69 | "password" detected here, review this potentially hard-coded credential.
+  40542da8-c26d-4934-b293-6e213a892de2 | docker:S6470 | HIGH | Dockerfile:4 | Copying recursively might inadvertently add sensitive data to the container. Make sure it is safe here.
+  1091f9b2-9b3f-4694-be99-80ff8218a33c | python:S4502 | HIGH | app.py:28 | Make sure disabling CSRF protection is safe here.
+  b35a0122-73fe-4480-9456-bda86422b0de | python:S4790 | HIGH | helper/db_manager.py:55 | Make sure that hashing data is safe here.
+  04fadbde-19a7-4a21-a50b-7137558fb27e | Web:S5725 | LOW | templates/dashboard_layout.html:19 | Add integrity and crossorigin="anonymous" attributes to this element to enforce integrity checks.
+  fb5bbe3b-a744-4026-91ab-463dc1a8ef3b | Web:S5725 | LOW | templates/dashboard_layout.html:20 | Add integrity and crossorigin="anonymous" attributes to this element to enforce integrity checks.
+  b616fe5b-a695-4c54-8168-c85be7121cb3 | Web:S5725 | LOW | templates/dashboard_layout.html:21 | Add integrity and crossorigin="anonymous" attributes to this element to enforce integrity checks.
+  f1610b33-a443-4e35-9ed0-16650fbd0157 | secrets:S6706 | BLOCKER | certificate/server.key:1 | Make sure this private key gets revoked, changed, and removed from the code.
+  7e4663c6-5693-43b1-a786-6651bae06f71 | python:S5247 | MEDIUM | app.py:40 | Make sure disabling auto-escaping feature is safe here.
+  71551abe-79ab-463c-9469-6ffa29f52dd3 | python:S2245 | MEDIUM | app.py:760 | Make sure that using this pseudorandom number generator is safe here.
+  facd9d6f-ca0f-4b6c-9f1f-90f13eb42d25 | Web:S5725 | LOW | templates/vulnerabilities/xml-external-entities.html:24 | Add integrity and crossorigin="anonymous" attributes to this element to enforce integrity checks.
+  26c2532b-f189-424c-b1fc-9aae920f848a | python:S4790 | HIGH | helper/db_manager.py:47 | Make sure that hashing data is safe here.
+  0e66bafd-d60d-4c50-9cdb-e2d7393df331 | python:S6779 | BLOCKER | app.py:29 | Don't disclose "Flask" secret keys.
+
+== Security Hotspots : 0

@@ -1,0 +1,14 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- /Users/paololorsold/Documents/tp-sonarqube-nova/.venv/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /Users/paololorsold/Documents/tp-sonarqube-nova
+collecting ... collected 6 items
+
+TIWAP/tests/test_sqli_regression.py::test_utilisateur_inconnu_ne_renvoie_rien PASSED [ 16%]
+TIWAP/tests/test_sqli_regression.py::test_utilisateur_existant_comportement_conserve PASSED [ 33%]
+TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[' OR '1'='1' ---x] PASSED [ 50%]
+TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[inconnu-' OR '1'='1] PASSED [ 66%]
+TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[' UNION SELECT userid, password FROM users ---x] PASSED [ 83%]
+TIWAP/tests/test_sqli_regression.py::test_apostrophe_dans_le_nom_ne_provoque_pas_d_erreur_sql PASSED [100%]
+
+============================== 6 passed in 0.01s ===============================

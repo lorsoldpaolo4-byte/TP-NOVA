@@ -1,0 +1,138 @@
+# TP4 - Sorties réelles des commandes - 2026-11-15 18:42
+# Le jeton est lu depuis .env et n'apparaît jamais dans ce fichier.
+
+$ docker compose ps
+NAME                            STATUS                    PORTS
+tp-api-gateway-nova-gateway-1   Up 22 seconds (healthy)   127.0.0.1:3000->8000/tcp
+tp-api-gateway-nova-orders-1    Up 28 seconds (healthy)   8000/tcp
+tp-api-gateway-nova-users-1     Up 28 seconds (healthy)   8000/tcp
+
+## Étape 9 - Endpoints
+
+$ curl -i http://localhost:3000/users            # sans jeton
+HTTP/1.1 401 Unauthorized
+date: Sun, 15 Nov 2026 17:42:44 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 52
+content-type: application/json
+
+{"detail":"Missing or invalid authentication token"}
+
+$ curl -i -H "Authorization: Bearer mauvais-jeton" http://localhost:3000/users
+HTTP/1.1 401 Unauthorized
+date: Sun, 15 Nov 2026 17:42:44 GMT
+server: uvicorn
+www-authenticate: Bearer
+content-length: 41
+content-type: application/json
+
+{"detail":"Invalid authentication token"}
+
+$ curl -i -H "Authorization: Bearer $GATEWAY_TOKEN" http://localhost:3000/users
+HTTP/1.1 200 OK
+date: Sun, 15 Nov 2026 17:42:44 GMT
+server: uvicorn
+content-length: 95
+content-type: application/json
+
+[{"id":1,"name":"Alice","email":"alice@test.com"},{"id":2,"name":"Bob","email":"bob@test.com"}]
+
+$ curl -i -H "Authorization: Bearer $GATEWAY_TOKEN" http://localhost:3000/orders
+HTTP/1.1 200 OK
+date: Sun, 15 Nov 2026 17:42:44 GMT
+server: uvicorn
+content-length: 116
+content-type: application/json
+
+[{"id":101,"userId":1,"item":"Laptop"},{"id":102,"userId":2,"item":"Phone"},{"id":103,"userId":1,"item":"Keyboard"}]
+
+$ curl -i -H "Authorization: Bearer $GATEWAY_TOKEN" http://localhost:3000/profile/1
+HTTP/1.1 200 OK
+date: Sun, 15 Nov 2026 17:42:45 GMT
+server: uvicorn
+content-length: 146
+content-type: application/json
+
+{"user":{"id":1,"name":"Alice","email":"alice@test.com"},"orders":[{"id":101,"userId":1,"item":"Laptop"},{"id":103,"userId":1,"item":"Keyboard"}]}
+
+$ curl -i -H "Authorization: Bearer $GATEWAY_TOKEN" http://localhost:3000/profile/999
+HTTP/1.1 404 Not Found
+date: Sun, 15 Nov 2026 17:42:45 GMT
+server: uvicorn
+content-length: 27
+content-type: application/json
+
+{"detail":"User not found"}
+
+$ curl -i http://localhost:3000/health
+HTTP/1.1 200 OK
+date: Sun, 15 Nov 2026 17:42:45 GMT
+server: uvicorn
+content-length: 15
+content-type: application/json
+
+{"status":"ok"}
+## Vérifications de sécurité complémentaires
+
+$ docker compose port users 8000 ; docker compose port orders 8000   # aucun port publié attendu
+:0
+:0
+
+
+$ docker inspect <conteneur> --format '{{json .HostConfig.PortBindings}}'   # publication de ports sur l'hôte
+tp-api-gateway-nova-users-1 PortBindings={}
+tp-api-gateway-nova-orders-1 PortBindings={}
+tp-api-gateway-nova-gateway-1 PortBindings={"8000/tcp":[{"HostIp":"127.0.0.1","HostPort":"3000"}]}
+(Note : sur cette machine, le port 8000 de l'hôte est occupé par un autre projet sans lien avec le TP ; tester localhost:8000 ne prouverait rien.)
+
+$ docker compose exec gateway id   # utilisateur non-root
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+
+
+$ docker compose exec gateway touch /app/test   # système de fichiers en lecture seule
+touch: cannot touch '/app/test': Read-only file system
+
+
+$ docker compose exec users python -c "urllib.request.urlopen(https://pypi.org)"   # réseau backend sans accès Internet
+urllib.error.URLError: <urlopen error [Errno -3] Temporary failure in name resolution>
+
+
+$ docker compose exec gateway python -c "urlopen(http://users:8000/health)"   # la Gateway joint Users par le réseau interne
+{"status":"ok"}
+
+
+$ docker inspect (cap_drop, no-new-privileges, read_only)
+CapDrop=[ALL] SecurityOpt=[no-new-privileges:true] ReadonlyRootfs=true
+
+
+$ docker network inspect tp-api-gateway-nova_backend (Internal)
+Internal=true
+
+
+$ git check-ignore .env
+1:.env
+
+
+$ git check-ignore -v .env
+.gitignore:1:.env	.env
+
+$ git status --short   # .env absent des fichiers à ajouter
+?? .dockerignore
+?? .env.example
+?? .gitignore
+?? .gitlab-ci.yml
+?? README.md
+?? docker-compose.yml
+?? docs/sorties-commandes.txt
+?? gateway/Dockerfile
+?? gateway/main.py
+?? gateway/requirements.txt
+?? orders/Dockerfile
+?? orders/main.py
+?? orders/requirements.txt
+?? requirements-dev.txt
+?? tests/test_gateway.py
+?? users/Dockerfile
+?? users/main.py
+?? users/requirements.txt

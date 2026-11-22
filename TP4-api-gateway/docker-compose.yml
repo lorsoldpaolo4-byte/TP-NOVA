@@ -1,0 +1,67 @@
+# Nom de projet fixe : réseaux et conteneurs propres à ce TP, quel que soit le dossier
+name: tp-api-gateway-nova
+
+# Durcissement commun à tous les conteneurs
+x-hardening: &hardening
+  read_only: true
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp
+  restart: unless-stopped
+
+x-healthcheck: &healthcheck
+  test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+  interval: 10s
+  timeout: 5s
+  retries: 3
+  start_period: 10s
+
+services:
+  users:
+    build: ./users
+    image: eshop-users:local
+    <<: *hardening
+    healthcheck: *healthcheck
+    networks:
+      - backend
+    # Aucun port publié : accessible uniquement via le réseau interne
+
+  orders:
+    build: ./orders
+    image: eshop-orders:local
+    <<: *hardening
+    healthcheck: *healthcheck
+    networks:
+      - backend
+    # Aucun port publié : accessible uniquement via le réseau interne
+
+  gateway:
+    build: ./gateway
+    image: eshop-gateway:local
+    <<: *hardening
+    healthcheck: *healthcheck
+    environment:
+      USERS_SERVICE: http://users:8000
+      ORDERS_SERVICE: http://orders:8000
+      GATEWAY_TOKEN: ${GATEWAY_TOKEN:?GATEWAY_TOKEN doit être défini dans .env}
+    ports:
+      # Seul point d'entrée, lié uniquement à la machine locale
+      - "127.0.0.1:3000:8000"
+    depends_on:
+      users:
+        condition: service_healthy
+      orders:
+        condition: service_healthy
+    networks:
+      - frontend
+      - backend
+
+networks:
+  # Réseau exposé : seule la Gateway y est connectée
+  frontend:
+  # Réseau privé, sans accès vers l'extérieur
+  backend:
+    internal: true

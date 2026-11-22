@@ -1,0 +1,42 @@
+# Configuration dynamique fournie par le provider « file » (phases 7 et 8).
+# Aucun secret ici : la clé privée et le fichier htpasswd sont montés depuis
+# certs/ et secrets/, exclus de Git.
+
+tls:
+  certificates:
+    - certFile: /certs/localhost.crt
+      keyFile: /certs/localhost.key
+  options:
+    default:
+      minVersion: VersionTLS12
+      sniStrict: true
+
+http:
+  middlewares:
+    redirect-to-https:
+      redirectScheme:
+        scheme: https
+        permanent: true
+
+    security-headers:
+      headers:
+        frameDeny: true
+        contentTypeNosniff: true
+        referrerPolicy: "no-referrer"
+        contentSecurityPolicy: "default-src 'self'; frame-ancestors 'none'"
+        permissionsPolicy: "camera=(), microphone=(), geolocation=()"
+        # HSTS limité au labo (1 jour) : à allonger seulement quand le HTTPS est durable
+        stsSeconds: 86400
+        stsIncludeSubdomains: false
+        customResponseHeaders:
+          Server: ""
+
+    rate-limit:
+      rateLimit:
+        average: 20
+        burst: 40
+
+    auth-app3:
+      basicAuth:
+        usersFile: /secrets/app3.htpasswd
+        removeHeader: true

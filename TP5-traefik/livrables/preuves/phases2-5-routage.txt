@@ -1,0 +1,39 @@
+# Phases 2 à 5 - Découverte Docker et routage par nom d'hôte - 2026-11-16 09:30 - Traefik 3.7.19
+$ docker ps
+NAMES           IMAGE             STATUS              PORTS
+traefik-1       traefik:v3.7.19   Up 29 seconds       0.0.0.0:80->80/tcp, [::]:80->80/tcp, 0.0.0.0:443->443/tcp, [::]:443->443/tcp, 127.0.0.1:8080->8080/tcp
+nginx-app2      nginx:stable      Up About a minute   80/tcp
+nginx-interne   nginx:stable      Up About a minute   80/tcp
+nginx-app1      nginx:stable      Up About a minute   80/tcp
+
+## Routage (phase 4)
+$ curl http://app1.localhost
+<h1>App1 - Bonjour depuis App1</h1>
+$ curl http://app2.localhost
+<h1>App2 - Bonjour depuis App2</h1>
+$ curl -H "Host: app1.localhost" http://localhost
+<h1>App1 - Bonjour depuis App1</h1>
+$ curl -H "Host: app2.localhost" http://localhost
+<h1>App2 - Bonjour depuis App2</h1>
+
+## Tests de refus
+$ curl -i -H "Host: inconnu.localhost" http://localhost   # nom d hôte inconnu
+HTTP/1.1 404 Not Found
+$ curl -i -H "Host: interne.localhost" http://localhost   # conteneur nginx-interne SANS traefik.enable=true
+HTTP/1.1 404 Not Found
+$ docker inspect <conteneur> PortBindings   # aucun port Nginx publié sur l hôte
+nginx-app1 PortBindings={}
+nginx-app2 PortBindings={}
+nginx-interne PortBindings={}
+
+## Phase 5 - API du dashboard (/api/http/routers et /api/http/services)
+  router api@internal                 rule=PathPrefix(`/api`)             entrypoints=['traefik'] middlewares=[] tls=False service=api@internal status=enabled
+  router app1@docker                  rule=Host(`app1.localhost`)         entrypoints=['web'] middlewares=[] tls=False service=app1 status=enabled
+  router app2@docker                  rule=Host(`app2.localhost`)         entrypoints=['web'] middlewares=[] tls=False service=app2 status=enabled
+  router dashboard@internal           rule=PathPrefix(`/`)                entrypoints=['traefik'] middlewares=['dashboard_redirect@internal', 'dashboard_stripprefix@internal'] tls=False service=dashboard@internal status=enabled
+  service api@internal                 serveurs=[] status=enabled
+  service app1@docker                  serveurs=['http://172.27.0.4:80'] status=enabled
+  service app2@docker                  serveurs=['http://172.27.0.5:80'] status=enabled
+  service dashboard@internal           serveurs=[] status=enabled
+  service noop@internal                serveurs=[] status=enabled
+=> aucun router 'interne' : exposedByDefault: false fonctionne.

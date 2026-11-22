@@ -1,0 +1,15 @@
+# Secrets et fichiers locaux : jamais dans Git
+.env
+*.htpasswd
+TP5-traefik/certs/
+TP5-traefik/secrets/
+
+# Environnements et caches Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.cache/
+
+# Système
+.DS_Store

@@ -1,0 +1,80 @@
+### Scénario 1 - espaces en fin de ligne
+trim trailing whitespace.................................................Failed
+- exit code: 1
+- files were modified by this hook
+Fixing ws.py
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...................................................................Passed
+Detect secrets...........................................................Passed
+Tests unitaires..........................................................Passed
+Audit des dépendances Python.............................................Passed
+
+### Scénario 2 - secret dans un fichier
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...................................................................Passed
+Detect secrets...........................................................Failed
+Secret Type: AWS Access Key
+Location:    cfg.py:1
+Tests unitaires..........................................................Passed
+Audit des dépendances Python.............................................Passed
+
+### Scénario 3 - code initial du TP (eval + mot de passe)
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...................................................................Failed
+>> Issue: [B307:blacklist] Use of possibly insecure function - consider using safer ast.literal_eval.
+   Severity: Medium   Confidence: High
+   Location: ./bad.py:6:13
+Detect secrets...........................................................Failed
+Secret Type: Secret Keyword
+Location:    bad.py:4
+Tests unitaires..........................................................Passed
+Audit des dépendances Python.............................................Passed
+
+### Scénario 4 - test unitaire cassé
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...................................................................Passed
+Detect secrets...........................................................Passed
+Tests unitaires..........................................................Failed
+F...                                                                     [100%]
+FAILED test_app.py::test_addition - AssertionError: assert 5 == 6
+1 failed, 3 passed in 0.01s
+Audit des dépendances Python.............................................Passed
+
+### Scénario 5 - dépendance vulnérable (requests 2.19.0)
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...............................................(no files to check)Skipped
+Detect secrets...........................................................Passed
+Tests unitaires..........................................................Passed
+Audit des dépendances Python.............................................Failed
+Found 37 known vulnerabilities in 3 packages
+requests 2.19.0  PYSEC-2018-28   2.20.0
+requests 2.19.0  PYSEC-2018-28   2.20.0
+requests 2.19.0  PYSEC-2023-74   2.31.0
+
+### Scénario 6 - tous les contrôles réussissent
+trim trailing whitespace.................................................Passed
+fix end of files.........................................................Passed
+check for added large files..............................................Passed
+check yaml...........................................(no files to check)Skipped
+bandit...............................................(no files to check)Skipped
+Detect secrets...........................................................Passed
+Tests unitaires..........................................................Passed
+Audit des dépendances Python.............................................Passed
+
+### Scénario 7 - contournement local (git -c core.hooksPath=/dev/null)
+[main d9b7495] bypass
+ 1 file changed, 1 insertion(+)

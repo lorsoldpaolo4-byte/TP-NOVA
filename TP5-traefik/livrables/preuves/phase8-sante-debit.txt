@@ -1,0 +1,16 @@
+# Load balancing HTTPS, contrôle de santé et limitation de débit - 2026-11-16 09:33
+
+## Répartition sur 20 requêtes HTTPS
+  10 <h1>App1 - Bonjour depuis App1</h1>
+  10 <h1>Bonjour depuis App1 - Instance B</h1>
+
+## Contrôle de santé : docker pause nginx-app1b (conteneur présent mais muet)
+état des serveurs : {'http://172.27.0.3:8080': 'UP', 'http://172.27.0.4:8080': 'DOWN'}
+$ 10 requêtes HTTPS
+200 200 200 200 200 200 200 200 200 200 
+$ docker unpause nginx-app1b
+état des serveurs : {'http://172.27.0.3:8080': 'UP', 'http://172.27.0.4:8080': 'UP'}
+
+## Limitation de débit (average 20/s, burst 40) : 120 requêtes en rafale
+  43 200
+  77 429

@@ -1,0 +1,35 @@
+# Dépôt TP-NOVA : un pipeline enfant par TP qui possède sa propre CI.
+# Chaque pipeline enfant ne se lance que si des fichiers de son TP ont changé
+# (au premier push d'une branche, tous se lancent).
+# Les pipelines TP3 et TP4 utilisent Docker-in-Docker : runner en mode privilégié requis
+# (les runners partagés de gitlab.com le permettent).
+
+stages:
+  - tp
+
+tp1-pre-commit:
+  stage: tp
+  trigger:
+    include: TP1-pre-commit/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - changes:
+        - TP1-pre-commit/**/*
+
+tp3-zap:
+  stage: tp
+  trigger:
+    include: TP3-zap/TIWAP/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - changes:
+        - TP3-zap/TIWAP/**/*
+
+tp4-api-gateway:
+  stage: tp
+  trigger:
+    include: TP4-api-gateway/.gitlab-ci.yml
+    strategy: depend
+  rules:
+    - changes:
+        - TP4-api-gateway/**/*

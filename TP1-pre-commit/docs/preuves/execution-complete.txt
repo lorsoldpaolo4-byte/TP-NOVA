@@ -1,0 +1,75 @@
+# Exécution complète des contrôles - 2026-11-14 17:21
+# Python 3.12.10, pre-commit 4.7.0
+
+$ pre-commit run --all-files
+trim trailing whitespace.................................................Failed
+- hook id: trailing-whitespace
+- files were modified by this hook
+fix end of files.........................................................Failed
+- hook id: end-of-file-fixer
+- exit code: 1
+- files were modified by this hook
+
+Fixing docs/preuves/execution-complete.txt
+
+check for added large files..............................................Failed
+- hook id: check-added-large-files
+- files were modified by this hook
+check yaml...............................................................Failed
+- hook id: check-yaml
+- files were modified by this hook
+bandit...................................................................Failed
+- hook id: bandit
+- files were modified by this hook
+
+[main]	INFO	profile include tests: None
+[main]	INFO	profile exclude tests: None
+[main]	INFO	cli include tests: None
+[main]	INFO	cli exclude tests: None
+[main]	INFO	running on Python 3.12.10
+Run started:2026-11-14 16:21:36.465075
+
+Test results:
+	No issues identified.
+
+Code scanned:
+	Total lines of code: 46
+	Total lines skipped (#nosec): 0
+	Total potential issues skipped due to specifically being disabled (e.g., #nosec BXXX): 0
+
+Run metrics:
+	Total issues (by severity):
+		Undefined: 0
+		Low: 5
+		Medium: 0
+		High: 0
+	Total issues (by confidence):
+		Undefined: 0
+		Low: 0
+		Medium: 0
+		High: 5
+Files skipped (0):
+
+Detect secrets...........................................................Failed
+- hook id: detect-secrets
+- files were modified by this hook
+Tests unitaires..........................................................Failed
+- hook id: pytest
+- files were modified by this hook
+
+.........                                                                [100%]
+9 passed in 0.01s
+
+Audit des dépendances Python.............................................Failed
+- hook id: pip-audit
+- files were modified by this hook
+
+No known vulnerabilities found
+
+
+$ pytest -q
+.........                                                                [100%]
+9 passed in 0.01s
+
+$ pip-audit -r requirements.txt
+No known vulnerabilities found

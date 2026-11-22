@@ -1,0 +1,1509 @@
+{
+  "measures": [
+    {
+      "metric": "bugs",
+      "value": "5",
+      "bestValue": false
+    },
+    {
+      "metric": "reliability_rating",
+      "value": "3.0",
+      "bestValue": false
+    },
+    {
+      "metric": "code_smells",
+      "value": "16",
+      "bestValue": false
+    },
+    {
+      "metric": "security_rating",
+      "value": "5.0",
+      "bestValue": false
+    },
+    {
+      "metric": "ncloc",
+      "value": "2395"
+    },
+    {
+      "metric": "vulnerabilities",
+      "value": "31",
+      "bestValue": false
+    },
+    {
+      "metric": "security_hotspots",
+      "value": "0",
+      "bestValue": true
+    },
+    {
+      "metric": "sqale_rating",
+      "value": "1.0",
+      "bestValue": true
+    }
+  ],
+  "issues": [
+    {
+      "key": "acf9f2f6-798a-4efc-bf71-484c72c1f384",
+      "rule": "python:S2092",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 848,
+      "hash": "75152a81453518dba1e77b1b7f64d9b4",
+      "textRange": {
+        "startLine": 848,
+        "endLine": 848,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"secure\" flag is safe.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ccf7f042-7934-4a78-a355-f0902dc3dcaf",
+      "rule": "python:S3330",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 848,
+      "hash": "75152a81453518dba1e77b1b7f64d9b4",
+      "textRange": {
+        "startLine": 848,
+        "endLine": 848,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"HttpOnly\" flag is safe.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "01a061a9-b083-4c80-b468-8adc7990a2c3",
+      "rule": "python:S3330",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 880,
+      "hash": "f9c04819fbef33fba516a6c7fcdf5e73",
+      "textRange": {
+        "startLine": 880,
+        "endLine": 880,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"HttpOnly\" flag is safe.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7945fe16-fdb4-4def-b7eb-6a390532faca",
+      "rule": "python:S2092",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 880,
+      "hash": "f9c04819fbef33fba516a6c7fcdf5e73",
+      "textRange": {
+        "startLine": 880,
+        "endLine": 880,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"secure\" flag is safe.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "c5f26a71-98fe-4572-9350-f5be31542cdf",
+      "rule": "python:S3330",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 898,
+      "hash": "f9c04819fbef33fba516a6c7fcdf5e73",
+      "textRange": {
+        "startLine": 898,
+        "endLine": 898,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"HttpOnly\" flag is safe.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e0e4e301-e3dd-424e-a259-7338a6312e08",
+      "rule": "python:S2092",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 898,
+      "hash": "f9c04819fbef33fba516a6c7fcdf5e73",
+      "textRange": {
+        "startLine": 898,
+        "endLine": 898,
+        "startOffset": 12,
+        "endOffset": 27
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure creating this cookie without the \"secure\" flag is safe.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "fastapi",
+        "django",
+        "privacy",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2a22f758-6b06-419f-8838-13504bc4b7dc",
+      "rule": "python:S5659",
+      "severity": "CRITICAL",
+      "component": "tiwap:helper/auth.py",
+      "project": "tiwap",
+      "line": 39,
+      "hash": "cf9cc02434cb2920fccaa96d11f21c6e",
+      "textRange": {
+        "startLine": 39,
+        "endLine": 39,
+        "startOffset": 77,
+        "endOffset": 104
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Don't use a JWT token without verifying its signature.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "privacy"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "e73d71aa-9ed8-4fe8-a3e1-673dc9099380",
+      "rule": "python:S4790",
+      "severity": "CRITICAL",
+      "component": "tiwap:vulnerabilities/SQLi.py",
+      "project": "tiwap",
+      "line": 154,
+      "hash": "5c0712395b9a28c8c1b3169b332c1ab7",
+      "textRange": {
+        "startLine": 154,
+        "endLine": 154,
+        "startOffset": 23,
+        "endOffset": 26
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that hashing data is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-12-29T09:35:21+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ec754c8d-7fb2-4557-aeab-c3a86a02ebba",
+      "rule": "docker:S6471",
+      "severity": "MINOR",
+      "component": "tiwap:Dockerfile",
+      "project": "tiwap",
+      "line": 1,
+      "hash": "f2ad55f2c81b0b3ca688c4fc5acc8ca9",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 15
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "The \"python\" image runs with \"root\" as the default user. Make sure it is safe here.",
+      "effort": "15min",
+      "debt": "15min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-10-17T11:34:07+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "60bd3a67-b05e-4970-96c9-1d9ac5d8a279",
+      "rule": "python:S4507",
+      "severity": "MINOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 913,
+      "hash": "bc34137f003fe7808347146cc212fdcb",
+      "textRange": {
+        "startLine": 913,
+        "endLine": 913,
+        "startOffset": 39,
+        "endOffset": 49
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure this debug feature is deactivated before delivering the code in production.",
+      "effort": "1min",
+      "debt": "1min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "error-handling",
+        "debug",
+        "user-experience",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-10-17T11:34:07+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "bb1e2aa5-6e92-4ba2-800a-9df7a76d3313",
+      "rule": "python:S8392",
+      "severity": "BLOCKER",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 913,
+      "hash": "bc34137f003fe7808347146cc212fdcb",
+      "textRange": {
+        "startLine": 913,
+        "endLine": 913,
+        "startOffset": 4,
+        "endOffset": 11
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Avoid binding the application to all network interfaces.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "fastapi",
+        "least-privilege",
+        "uvicorn",
+        "flask",
+        "deployment",
+        "network"
+      ],
+      "creationDate": "2023-10-17T11:34:07+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "ec20f248-6d24-47a5-812e-ae2c1168ec4f",
+      "rule": "javascript:S2068",
+      "severity": "MAJOR",
+      "component": "tiwap:init-db.js",
+      "project": "tiwap",
+      "line": 8,
+      "hash": "de76bd3619cb5c57b2d5ded351df907e",
+      "textRange": {
+        "startLine": 8,
+        "endLine": 8,
+        "startOffset": 18,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Review this potentially hard-coded password.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "secret",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-10-17T11:34:07+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "2d674744-e369-4091-a97d-5b84c641a129",
+      "rule": "javascript:S2068",
+      "severity": "MAJOR",
+      "component": "tiwap:init-db.js",
+      "project": "tiwap",
+      "line": 12,
+      "hash": "ce218652a0a1a8f9905a0e818b423bf8",
+      "textRange": {
+        "startLine": 12,
+        "endLine": 12,
+        "startOffset": 18,
+        "endOffset": 52
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Review this potentially hard-coded password.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "secret",
+        "former-hotspot"
+      ],
+      "creationDate": "2023-10-17T11:34:07+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "9c773c7b-d4f2-4698-a5b7-c0e5cebbd8fb",
+      "rule": "python:S4830",
+      "severity": "CRITICAL",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 731,
+      "hash": "c4d30a76acc657822de69293e3d23764",
+      "textRange": {
+        "startLine": 731,
+        "endLine": 731,
+        "startOffset": 97,
+        "endOffset": 102
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Enable server certificate validation on this SSL/TLS connection.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "privacy",
+        "ssl"
+      ],
+      "creationDate": "2022-03-03T12:35:56+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "3aaf3111-4dc8-45df-acae-8da5a009850b",
+      "rule": "python:S4830",
+      "severity": "CRITICAL",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 723,
+      "hash": "c4d30a76acc657822de69293e3d23764",
+      "textRange": {
+        "startLine": 723,
+        "endLine": 723,
+        "startOffset": 93,
+        "endOffset": 98
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Enable server certificate validation on this SSL/TLS connection.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "privacy",
+        "ssl"
+      ],
+      "creationDate": "2022-02-13T14:31:38+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "a7b69a09-6f23-49b8-90dd-4d7339192d55",
+      "rule": "python:S4830",
+      "severity": "CRITICAL",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 728,
+      "hash": "c4d30a76acc657822de69293e3d23764",
+      "textRange": {
+        "startLine": 728,
+        "endLine": 728,
+        "startOffset": 97,
+        "endOffset": 102
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Enable server certificate validation on this SSL/TLS connection.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "privacy",
+        "ssl"
+      ],
+      "creationDate": "2022-02-13T14:31:38+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "05e312a6-7202-478f-be93-bc09cce5713b",
+      "rule": "python:S4790",
+      "severity": "CRITICAL",
+      "component": "tiwap:helper/mongodb_manager.py",
+      "project": "tiwap",
+      "line": 45,
+      "hash": "69e86f7c434914454a40e1cb7e9f3f5d",
+      "textRange": {
+        "startLine": 45,
+        "endLine": 45,
+        "startOffset": 28,
+        "endOffset": 31
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that hashing data is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2022-02-11T16:35:59+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "d3c51e58-c063-4596-9732-57905267ecad",
+      "rule": "python:S2068",
+      "severity": "MAJOR",
+      "component": "tiwap:helper/mongodb_manager.py",
+      "project": "tiwap",
+      "line": 68,
+      "hash": "5340ee6a67ac527fcad07f5776b90880",
+      "textRange": {
+        "startLine": 68,
+        "endLine": 68,
+        "startOffset": 39,
+        "endOffset": 85
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "\"password\" detected here, review this potentially hard-coded credential.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "secret",
+        "former-hotspot"
+      ],
+      "creationDate": "2022-02-11T16:35:59+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "40939ae9-b8a2-43bb-afda-a91aa33e5719",
+      "rule": "python:S2068",
+      "severity": "MAJOR",
+      "component": "tiwap:helper/mongodb_manager.py",
+      "project": "tiwap",
+      "line": 69,
+      "hash": "4ea8fe5922f64488d355d82f75d93066",
+      "textRange": {
+        "startLine": 69,
+        "endLine": 69,
+        "startOffset": 38,
+        "endOffset": 84
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "\"password\" detected here, review this potentially hard-coded credential.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "secret",
+        "former-hotspot"
+      ],
+      "creationDate": "2022-02-11T16:35:59+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "40542da8-c26d-4934-b293-6e213a892de2",
+      "rule": "docker:S6470",
+      "severity": "CRITICAL",
+      "component": "tiwap:Dockerfile",
+      "project": "tiwap",
+      "line": 4,
+      "hash": "100bbbd94f7ee720fcd4656ef489815f",
+      "textRange": {
+        "startLine": 4,
+        "endLine": 4,
+        "startOffset": 5,
+        "endOffset": 6
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Copying recursively might inadvertently add sensitive data to the container. Make sure it is safe here.",
+      "effort": "20min",
+      "debt": "20min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-10-13T13:29:41+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "1091f9b2-9b3f-4694-be99-80ff8218a33c",
+      "rule": "python:S4502",
+      "severity": "CRITICAL",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 28,
+      "hash": "03aa70719e0741ef4d78a5ded8bf958d",
+      "textRange": {
+        "startLine": 28,
+        "endLine": 28,
+        "startOffset": 6,
+        "endOffset": 65
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure disabling CSRF protection is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "giriyash67@gmail.com",
+      "tags": [
+        "cwe",
+        "django",
+        "flask",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-09-12T12:39:10+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "CONVENTIONAL",
+      "cleanCodeAttributeCategory": "CONSISTENT",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b35a0122-73fe-4480-9456-bda86422b0de",
+      "rule": "python:S4790",
+      "severity": "CRITICAL",
+      "component": "tiwap:helper/db_manager.py",
+      "project": "tiwap",
+      "line": 55,
+      "hash": "5c0712395b9a28c8c1b3169b332c1ab7",
+      "textRange": {
+        "startLine": 55,
+        "endLine": 55,
+        "startOffset": 19,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that hashing data is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "sakshiaggarwal0502@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-09-11T08:21:50+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "04fadbde-19a7-4a21-a50b-7137558fb27e",
+      "rule": "Web:S5725",
+      "severity": "MINOR",
+      "component": "tiwap:templates/dashboard_layout.html",
+      "project": "tiwap",
+      "line": 19,
+      "hash": "48b0f919ec23f1e72b93238c56ff4803",
+      "textRange": {
+        "startLine": 19,
+        "endLine": 19,
+        "startOffset": 4,
+        "endOffset": 104
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-09-10T07:47:01+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "fb5bbe3b-a744-4026-91ab-463dc1a8ef3b",
+      "rule": "Web:S5725",
+      "severity": "MINOR",
+      "component": "tiwap:templates/dashboard_layout.html",
+      "project": "tiwap",
+      "line": 20,
+      "hash": "624ba9174d1825bc2477c8a8bf50c103",
+      "textRange": {
+        "startLine": 20,
+        "endLine": 20,
+        "startOffset": 4,
+        "endOffset": 83
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-09-10T07:47:01+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "b616fe5b-a695-4c54-8168-c85be7121cb3",
+      "rule": "Web:S5725",
+      "severity": "MINOR",
+      "component": "tiwap:templates/dashboard_layout.html",
+      "project": "tiwap",
+      "line": 21,
+      "hash": "7303cc2fd1e22ec6cc1f0f0a5c0a00b9",
+      "textRange": {
+        "startLine": 21,
+        "endLine": 21,
+        "startOffset": 4,
+        "endOffset": 86
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-09-10T07:47:01+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "f1610b33-a443-4e35-9ed0-16650fbd0157",
+      "rule": "secrets:S6706",
+      "severity": "BLOCKER",
+      "component": "tiwap:certificate/server.key",
+      "project": "tiwap",
+      "line": 1,
+      "hash": "b7242d2ba7aaea2cb88141b8ee675397",
+      "textRange": {
+        "startLine": 1,
+        "endLine": 1,
+        "startOffset": 0,
+        "endOffset": 31
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure this private key gets revoked, changed, and removed from the code.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "giriyash67@gmail.com",
+      "tags": [
+        "cwe",
+        "secret"
+      ],
+      "creationDate": "2021-09-05T05:55:39+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "7e4663c6-5693-43b1-a786-6651bae06f71",
+      "rule": "python:S5247",
+      "severity": "MAJOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 40,
+      "hash": "88f1a6ea3624f02398092176fa00d79a",
+      "textRange": {
+        "startLine": 40,
+        "endLine": 40,
+        "startOffset": 9,
+        "endOffset": 22
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure disabling auto-escaping feature is safe here.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "django",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-08-24T12:08:06+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "71551abe-79ab-463c-9469-6ffa29f52dd3",
+      "rule": "python:S2245",
+      "severity": "MAJOR",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 760,
+      "hash": "c81a1213eb25c11fbb96dae3c529e1f8",
+      "textRange": {
+        "startLine": 760,
+        "endLine": 760,
+        "startOffset": 20,
+        "endOffset": 35
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that using this pseudorandom number generator is safe here.",
+      "effort": "10min",
+      "debt": "10min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-08-24T11:43:46+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "facd9d6f-ca0f-4b6c-9f1f-90f13eb42d25",
+      "rule": "Web:S5725",
+      "severity": "MINOR",
+      "component": "tiwap:templates/vulnerabilities/xml-external-entities.html",
+      "project": "tiwap",
+      "line": 24,
+      "hash": "3d9bd0f546253cf56cdc40f8ac3462ca",
+      "textRange": {
+        "startLine": 24,
+        "endLine": 24,
+        "startOffset": 0,
+        "endOffset": 102
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Add integrity and crossorigin=\"anonymous\" attributes to this element to enforce integrity checks.",
+      "effort": "5min",
+      "debt": "5min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-08-21T08:22:53+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "COMPLETE",
+      "cleanCodeAttributeCategory": "INTENTIONAL",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "26c2532b-f189-424c-b1fc-9aae920f848a",
+      "rule": "python:S4790",
+      "severity": "CRITICAL",
+      "component": "tiwap:helper/db_manager.py",
+      "project": "tiwap",
+      "line": 47,
+      "hash": "5c0712395b9a28c8c1b3169b332c1ab7",
+      "textRange": {
+        "startLine": 47,
+        "endLine": 47,
+        "startOffset": 23,
+        "endOffset": 26
+      },
+      "flows": [],
+      "status": "OPEN",
+      "message": "Make sure that hashing data is safe here.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "cryptography",
+        "former-hotspot"
+      ],
+      "creationDate": "2021-08-04T13:02:11+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "HIGH"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    },
+    {
+      "key": "0e66bafd-d60d-4c50-9cdb-e2d7393df331",
+      "rule": "python:S6779",
+      "severity": "BLOCKER",
+      "component": "tiwap:app.py",
+      "project": "tiwap",
+      "line": 29,
+      "hash": "3746d06e6c23968e711026df03ee2769",
+      "textRange": {
+        "startLine": 29,
+        "endLine": 29,
+        "startOffset": 17,
+        "endOffset": 35
+      },
+      "flows": [
+        {
+          "locations": [
+            {
+              "component": "tiwap:app.py",
+              "textRange": {
+                "startLine": 29,
+                "endLine": 29,
+                "startOffset": 0,
+                "endOffset": 14
+              },
+              "msg": "Assignment to sensitive property.",
+              "msgFormattings": []
+            }
+          ]
+        }
+      ],
+      "status": "OPEN",
+      "message": "Don't disclose \"Flask\" secret keys.",
+      "effort": "30min",
+      "debt": "30min",
+      "author": "simardeepsngh1@gmail.com",
+      "tags": [
+        "cwe",
+        "flask"
+      ],
+      "creationDate": "2021-07-19T13:28:53+0000",
+      "updateDate": "2026-11-15T17:07:26+0000",
+      "type": "VULNERABILITY",
+      "scope": "MAIN",
+      "quickFixAvailable": false,
+      "messageFormattings": [],
+      "codeVariants": [],
+      "cleanCodeAttribute": "TRUSTWORTHY",
+      "cleanCodeAttributeCategory": "RESPONSIBLE",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "issueStatus": "OPEN",
+      "prioritizedRule": false,
+      "fromSonarQubeUpdate": false,
+      "internalTags": [],
+      "linkedTicketStatus": "NOT_LINKED"
+    }
+  ],
+  "hotspots": []
+}

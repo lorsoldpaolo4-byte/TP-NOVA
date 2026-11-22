@@ -1,0 +1,87 @@
+TIWAP/app.py:61:    username = request.form.get('username')
+TIWAP/app.py:62:    password = request.form.get('password')
+TIWAP/app.py:109:    if len(request.args) < 1:
+TIWAP/app.py:114:        level = request.args.get('level')
+TIWAP/app.py:139:    if len(request.form) < 1:
+TIWAP/app.py:145:            username = request.form.get('username')
+TIWAP/app.py:146:            password = request.form.get('password')
+TIWAP/app.py:152:            userid = request.form.get('userid')
+TIWAP/app.py:158:            usernameId = request.form.get('usernameId')
+TIWAP/app.py:168:    if len(request.form) < 1:
+TIWAP/app.py:174:            username = request.form.get('username')
+TIWAP/app.py:175:            password = request.form.get('password')
+TIWAP/app.py:181:            userid = request.form.get('userid')
+TIWAP/app.py:187:            usernameId = request.form.get('usernameId')
+TIWAP/app.py:197:    if len(request.form) < 1:
+TIWAP/app.py:202:        username = request.form.get('username')
+TIWAP/app.py:203:        password = request.form.get('password')
+TIWAP/app.py:226:    if len(request.form) < 1:
+TIWAP/app.py:229:        query = request.form.get('input')
+TIWAP/app.py:245:    if len(request.form) < 1:
+TIWAP/app.py:254:        username = request.form.get('username')
+TIWAP/app.py:255:        password = request.form.get('password')
+TIWAP/app.py:270:            passwordn = request.form.get('passwordn')
+TIWAP/app.py:280:    if len(request.form) < 1 and len(request.args) < 1:
+TIWAP/app.py:289:            username = request.form.get('username')
+TIWAP/app.py:290:            password = request.form.get('password')
+TIWAP/app.py:308:    if len(request.args) < 1:
+TIWAP/app.py:311:    user_id = request.args.get('userid')
+TIWAP/app.py:325:    if len(request.args) < 1:
+TIWAP/app.py:328:    user_id = request.args.get('userid')
+TIWAP/app.py:342:    if len(request.args) < 1:
+TIWAP/app.py:345:    user_id = request.args.get('userid')
+TIWAP/app.py:397:    if len(request.form) < 1:
+TIWAP/app.py:400:        entry = request.form.get('name')
+TIWAP/app.py:424:    if len(request.form) < 1:
+TIWAP/app.py:429:        comment = request.form.get('comment')
+TIWAP/app.py:447:    if len(request.form) < 1:
+TIWAP/app.py:450:        entry = request.form.get('input')
+TIWAP/app.py:473:    if len(request.form) < 1:
+TIWAP/app.py:480:        entry = request.form.get('input')
+TIWAP/app.py:516:    username = request.form.get('username')
+TIWAP/app.py:517:    password = request.form.get('password')
+TIWAP/app.py:582:    if len(request.form) < 1:
+TIWAP/app.py:585:        username = request.form.get('username')
+TIWAP/app.py:586:        password = request.form.get('password')
+TIWAP/app.py:605:    username = request.args.get('username')
+TIWAP/app.py:606:    password = request.args.get('password')
+TIWAP/app.py:616:    if not request.args:
+TIWAP/app.py:619:        image_name = request.args.get('image')
+TIWAP/app.py:680:    if len(request.form) < 1:
+TIWAP/app.py:685:        account = request.form.get('account')
+TIWAP/app.py:686:        amount = request.form.get('amount')
+TIWAP/app.py:687:        csrf_token = request.form.get('csrf_token')
+TIWAP/app.py:711:    if len(request.args) > 0:
+TIWAP/app.py:712:        product = request.args.get('product')
+TIWAP/app.py:713:        stock = request.args.get('stock')
+TIWAP/app.py:716:    if len(request.form) < 1:
+TIWAP/app.py:719:        product = request.form.get('product')
+TIWAP/app.py:720:        source = request.form.get('source')
+TIWAP/app.py:743:    if len(request.args) < 1:
+TIWAP/app.py:747:        product = request.args.get('product')
+TIWAP/app.py:771:    if len(request.form) < 1:
+TIWAP/app.py:775:        name = request.form.get('name')
+TIWAP/app.py:825:        username = request.form.get('username')
+TIWAP/app.py:826:        password = request.form.get('password')
+TIWAP/helper/db_manager.py:28:        result = self.cur.execute("SELECT username FROM users WHERE username = ?", (username,))
+TIWAP/helper/db_manager.py:40:        result = self.cur.execute("SELECT username, password FROM users WHERE username = ?", (username,))
+TIWAP/helper/db_manager.py:56:        result = self.cur.execute("UPDATE users SET password= ? WHERE username= ?", (password, username))
+TIWAP/helper/db_manager.py:64:        result = self.cur.execute("SELECT comment FROM comments")
+TIWAP/helper/db_manager.py:73:        result = self.cur.execute('INSERT INTO comments VALUES(?)', (comment, ))
+TIWAP/helper/db_manager.py:84:        result = self.cur.execute('SELECT * FROM users WHERE userid = (?)', (userid, ))
+TIWAP/helper/db_manager.py:93:        result = self.cur.execute("SELECT name from names")
+TIWAP/helper/db_manager.py:102:        result = self.cur.execute("INSERT INTO names VALUES(?)", (str(name), ))
+TIWAP/helper/db_manager.py:117:            self.cur.execute(content)
+TIWAP/vulnerabilities/SQLi.py:22:        stmt = "SELECT userid, username FROM users WHERE username='%s' AND password='%s'" \
+TIWAP/vulnerabilities/SQLi.py:25:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:40:        stmt = "SELECT userid, username FROM users WHERE userid='%s'" % (str(userid))
+TIWAP/vulnerabilities/SQLi.py:42:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:63:        stmt = "SELECT userid, username FROM users WHERE userid='%s'" % (str(usernameid))
+TIWAP/vulnerabilities/SQLi.py:65:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:82:        stmt = "SELECT userid, username FROM users WHERE username='%s' AND password='%s'" \
+TIWAP/vulnerabilities/SQLi.py:85:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:100:        stmt = "SELECT userid, username FROM users WHERE userid='%s'" % (str(userid))
+TIWAP/vulnerabilities/SQLi.py:102:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:123:        stmt = "SELECT userid, username FROM users WHERE userid='%s'" % (str(usernameid))
+TIWAP/vulnerabilities/SQLi.py:125:        result = cur.execute(stmt)
+TIWAP/vulnerabilities/SQLi.py:145:        result = cur.execute(f"SELECT username, password FROM users WHERE username=\"{username}\"")

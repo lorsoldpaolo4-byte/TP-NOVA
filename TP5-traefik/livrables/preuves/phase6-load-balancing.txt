@@ -1,0 +1,28 @@
+# Phase 6 - Load Balancing - 2026-11-16 09:30
+$ curl http://localhost:8080/api/http/services   (extrait)
+  service app1@docker                  serveurs=['http://172.27.0.4:80', 'http://172.27.0.6:80'] status=enabled
+  service app2@docker                  serveurs=['http://172.27.0.5:80'] status=enabled
+
+$ for i in $(seq 1 10); do curl -s http://app1.localhost; done
+<h1>App1 - Bonjour depuis App1</h1>
+<h1>Bonjour depuis App1 - Instance B</h1>
+<h1>App1 - Bonjour depuis App1</h1>
+<h1>Bonjour depuis App1 - Instance B</h1>
+<h1>App1 - Bonjour depuis App1</h1>
+<h1>Bonjour depuis App1 - Instance B</h1>
+<h1>App1 - Bonjour depuis App1</h1>
+<h1>Bonjour depuis App1 - Instance B</h1>
+<h1>App1 - Bonjour depuis App1</h1>
+<h1>Bonjour depuis App1 - Instance B</h1>
+
+$ ... | sort | uniq -c   # répartition sur 100 requêtes
+  50 <h1>App1 - Bonjour depuis App1</h1>
+  50 <h1>Bonjour depuis App1 - Instance B</h1>
+
+## Panne d une instance : docker stop nginx-app1b
+  service app1@docker                  serveurs=['http://172.27.0.4:80'] status=enabled
+$ 10 requêtes après l arrêt
+200 200 200 200 200 200 200 200 200 200 
+  10 <h1>App1 - Bonjour depuis App1</h1>
+$ docker start nginx-app1b
+  service app1@docker                  serveurs=['http://172.27.0.4:80', 'http://172.27.0.6:80'] status=enabled

@@ -1,0 +1,9 @@
+# Vérification TIWAP - 2026-11-15 18:15
+app Up 29 seconds 127.0.0.1:5001->5000/tcp
+db Up 30 seconds 27017/tcp
+zap Up 29 seconds (health: starting) 
+
+$ curl -sk -o /dev/null -w "%{http_code}" https://localhost:5001/
+HTTP 200
+$ curl -sk https://localhost:5001/ | grep title
+    <title>TIWAP</title>

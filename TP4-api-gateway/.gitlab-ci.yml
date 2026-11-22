@@ -1,0 +1,71 @@
+# Pipeline enfant déclenché par le .gitlab-ci.yml racine du dépôt TP-NOVA :
+# chaque job se place d'abord dans TP4-api-gateway/.
+
+stages:
+  - test
+  - build
+
+variables:
+  DOCKER_TLS_CERTDIR: "/certs"
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+
+# Stage 1 : tests unitaires de la Gateway
+test:
+  stage: test
+  image: python:3.12-slim
+  variables:
+    # Jeton fictif réservé aux tests, jamais utilisé en production
+    GATEWAY_TOKEN: "ci-test-token"
+  cache:
+    paths:
+      - .cache/pip
+  script:
+    - cd TP4-api-gateway
+    - python -m pip install -r gateway/requirements.txt pytest
+    - python -m pytest -q --junitxml=report.xml
+  artifacts:
+    when: always
+    reports:
+      junit: TP4-api-gateway/report.xml
+
+# Stage 1 : vulnérabilités connues des dépendances Python (amélioration optionnelle)
+dependency_audit:
+  stage: test
+  image: python:3.12-slim
+  cache:
+    paths:
+      - .cache/pip
+  script:
+    - cd TP4-api-gateway
+    - python -m pip install pip-audit
+    - pip-audit -r users/requirements.txt -r orders/requirements.txt -r gateway/requirements.txt
+
+# Stage 2 : construction, scan Trivy, puis publication des trois images
+build:
+  stage: build
+  image: docker:27
+  services:
+    - docker:27-dind
+  needs:
+    - test
+    - dependency_audit
+  variables:
+    TRIVY_VERSION: "0.76.2"
+  before_script:
+    # Variables prédéfinies GitLab : aucun mot de passe dans le YAML
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  script:
+    - cd TP4-api-gateway
+    - |
+      for service in users orders gateway; do
+        image="$CI_REGISTRY_IMAGE/$service:$CI_COMMIT_SHA"
+        docker build -t "$image" "./$service"
+        # Scan exécuté dans le démon Docker-in-Docker (le socket monté est celui du service dind).
+        # Bloque la publication si une vulnérabilité HIGH ou CRITICAL corrigeable est présente.
+        docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+          "aquasec/trivy:$TRIVY_VERSION" image --exit-code 1 \
+          --severity HIGH,CRITICAL --ignore-unfixed --no-progress "$image"
+        docker push "$image"
+      done
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

@@ -1,0 +1,84 @@
+# Phases 7-8 et tests de sécurité - architecture finale - 2026-11-16 09:32
+# Traefik 3.7.19 ; certificat signé par une AC locale (certs/ca.crt) ; identifiants app3 lus depuis secrets/ (jamais affichés)
+
+## 1. HTTP redirigé vers HTTPS
+$ curl -i http://app1.localhost
+HTTP/1.1 301 Moved Permanently
+Location: https://app1.localhost/
+
+## 2. HTTPS avec vérification du certificat (SANS -k)
+$ curl --cacert certs/ca.crt https://app1.localhost
+<h1>App1 - Bonjour depuis App1</h1>
+$ curl --cacert certs/ca.crt https://app2.localhost
+<h1>App2 - Bonjour depuis App2</h1>
+$ curl -v --cacert certs/ca.crt https://app1.localhost (extrait)
+* SSL connection using TLSv1.3 / AEAD-CHACHA20-POLY1305-SHA256 / [blank] / UNDEF
+*  subject: O=NOVA SERVICES TP5; CN=app1.localhost
+*  subjectAltName: host "app1.localhost" matched cert's "app1.localhost"
+*  issuer: O=NOVA SERVICES TP5; CN=NOVA TP5 Local CA
+*  SSL certificate verify ok.
+$ curl https://app1.localhost   # sans faire confiance à l AC locale -> refus attendu
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+
+## 3. Politique TLS : TLS 1.2 minimum
+$ curl --tlsv1.1 --tls-max 1.1 ...
+curl: (35) LibreSSL/3.3.6: error:1404B42E:SSL routines:ST_CONNECT:tlsv1 alert protocol version
+$ curl --tlsv1.2 --tls-max 1.2 ...
+HTTP 200
+$ openssl s_client -connect localhost:443 -servername app1.localhost -tls1_3 -CAfile certs/ca.crt
+Protocol  : TLSv1.3
+Verify return code: 0 (ok)
+(curl de macOS ne peut pas forcer TLS 1.3 : erreur 4 « option not built-in » ; test fait avec openssl)
+
+## 4. En-têtes de sécurité (middleware security-headers)
+$ curl -sI --cacert certs/ca.crt https://app1.localhost
+HTTP/2 200 
+content-security-policy: default-src 'self'; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: no-referrer
+strict-transport-security: max-age=86400
+x-content-type-options: nosniff
+x-frame-options: DENY
+(aucune ligne Server : l en-tête qui révélait la version de Nginx est supprimé)
+
+## 5. Application privée app3 (middleware BasicAuth)
+$ curl -i --cacert certs/ca.crt https://app3.localhost   # sans identifiants
+HTTP/2 401 
+www-authenticate: Basic realm="traefik"
+$ curl -u admin-app3:mauvais ...   # mauvais mot de passe
+HTTP 401
+$ curl -u <identifiants de secrets/app3-identifiants.txt> ...
+<h1>App3 - Application privee (authentification requise)</h1>
+
+## 6. Segmentation réseau
+$ docker exec nginx-app1 curl http://nginx-app3:8080   # app1 (frontend) vers app3 (réseau tp5-app3)
+curl: (6) Could not resolve host: nginx-app3
+$ docker exec nginx-app1 curl http://nginx-app2:8080   # même réseau partagé frontend : joignable
+<h1>App2 - Bonjour depuis App2</h1>
+$ docker network inspect tp5-app3 (Internal)
+Internal=true conteneurs=nginx-app3 traefik-1 
+
+## 7. Dashboard et API non joignables hors de la machine locale
+$ curl -H "Host: traefik.localhost" http://localhost/dashboard/   # via le point d entrée public
+HTTP 404
+$ curl http://localhost/api/http/routers   # API via le port 80
+HTTP 404
+$ curl http://<IP du Mac sur le réseau local>:8080/api/http/routers   # comme une machine distante
+curl: (7) Failed to connect to <IP-locale> port 8080 after 1 ms: Couldn't connect to server
+$ curl http://127.0.0.1:8080/api/http/routers   # depuis la machine locale
+HTTP 200
+
+## 8. Conteneurs durcis
+nginx-app1 : ReadonlyRootfs=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true] Privileged=false
+nginx-app3 : ReadonlyRootfs=true CapDrop=[ALL] SecurityOpt=[no-new-privileges:true] Privileged=false
+traefik-1 : ReadonlyRootfs=true CapDrop=[] SecurityOpt=[no-new-privileges:true] Privileged=false
+$ docker exec nginx-app1 id
+uid=101(nginx) gid=101(nginx) groups=101(nginx)
+$ docker exec nginx-app1 touch /usr/share/nginx/html/x
+touch: cannot touch '/usr/share/nginx/html/x': Read-only file system
+
+## 9. Aucun secret dans les labels Docker
+$ docker inspect (tous les conteneurs) | grep -iE "password|passwd|secret|token|BEGIN"
+occurrences : 0
+$ docker inspect nginx-app1 --format "{{json .Mounts}}" | grep docker.sock
+montages du socket Docker dans app1 : 0

@@ -1,0 +1,6 @@
+# Clés privées, autorité de certification et identifiants : jamais dans Git
+certs/
+secrets/
+*.key
+*.htpasswd
+.env

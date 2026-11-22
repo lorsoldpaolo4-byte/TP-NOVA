@@ -1,0 +1,68 @@
+..FFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____ test_injection_ne_contourne_pas_l_authentification[' OR '1'='1' ---x] _____
+
+sqli = <module 'vulnerabilities.SQLi' from '/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/vulnerabilities/SQLi.py'>
+username = "' OR '1'='1' --", password = 'x'
+
+    @pytest.mark.parametrize("username,password", PAYLOADS)
+    def test_injection_ne_contourne_pas_l_authentification(sqli, username, password):
+        result = sqli.sqli_low(username=username, password=password)
+>       assert result == [], f"Injection réussie, lignes renvoyées : {result}"
+E       AssertionError: Injection réussie, lignes renvoyées : [(1, 'admin'), (2, 'johndoe'), (3, 'chavaAlice'), (4, 'JenAlex'), (5, 'pconnor')]
+E       assert [(1, 'admin')...5, 'pconnor')] == []
+E         
+E         Left contains 5 more items, first extra item: (1, 'admin')
+E         Use -v to get more diff
+
+/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/tests/test_sqli_regression.py:43: AssertionError
+___ test_injection_ne_contourne_pas_l_authentification[inconnu-' OR '1'='1] ____
+
+sqli = <module 'vulnerabilities.SQLi' from '/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/vulnerabilities/SQLi.py'>
+username = 'inconnu', password = "' OR '1'='1"
+
+    @pytest.mark.parametrize("username,password", PAYLOADS)
+    def test_injection_ne_contourne_pas_l_authentification(sqli, username, password):
+        result = sqli.sqli_low(username=username, password=password)
+>       assert result == [], f"Injection réussie, lignes renvoyées : {result}"
+E       AssertionError: Injection réussie, lignes renvoyées : [(1, 'admin'), (2, 'johndoe'), (3, 'chavaAlice'), (4, 'JenAlex'), (5, 'pconnor')]
+E       assert [(1, 'admin')...5, 'pconnor')] == []
+E         
+E         Left contains 5 more items, first extra item: (1, 'admin')
+E         Use -v to get more diff
+
+/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/tests/test_sqli_regression.py:43: AssertionError
+_ test_injection_ne_contourne_pas_l_authentification[' UNION SELECT userid, password FROM users ---x] _
+
+sqli = <module 'vulnerabilities.SQLi' from '/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/vulnerabilities/SQLi.py'>
+username = "' UNION SELECT userid, password FROM users --", password = 'x'
+
+    @pytest.mark.parametrize("username,password", PAYLOADS)
+    def test_injection_ne_contourne_pas_l_authentification(sqli, username, password):
+        result = sqli.sqli_low(username=username, password=password)
+>       assert result == [], f"Injection réussie, lignes renvoyées : {result}"
+E       AssertionError: Injection réussie, lignes renvoyées : [(1, '21232f297a57a5a743894a0e4a801fc3'), (2, None), (3, None), (4, None), (5, None)]
+E       assert [(1, '21232f2...e), (5, None)] == []
+E         
+E         Left contains 5 more items, first extra item: (1, '21232f297a57a5a743894a0e4a801fc3')
+E         Use -v to get more diff
+
+/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/tests/test_sqli_regression.py:43: AssertionError
+___________ test_apostrophe_dans_le_nom_ne_provoque_pas_d_erreur_sql ___________
+
+sqli = <module 'vulnerabilities.SQLi' from '/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/vulnerabilities/SQLi.py'>
+
+    def test_apostrophe_dans_le_nom_ne_provoque_pas_d_erreur_sql(sqli):
+        # Avant correction, une apostrophe cassait la requête et l'erreur SQLite
+        # était renvoyée à l'utilisateur (fuite d'informations techniques).
+        result = sqli.sqli_low(username="o'connor", password="x")
+>       assert result == []
+E       assert OperationalError('near "connor": syntax error') == []
+
+/Users/paololorsold/Documents/tp-sonarqube-nova/TIWAP/tests/test_sqli_regression.py:50: AssertionError
+=========================== short test summary info ============================
+FAILED TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[' OR '1'='1' ---x]
+FAILED TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[inconnu-' OR '1'='1]
+FAILED TIWAP/tests/test_sqli_regression.py::test_injection_ne_contourne_pas_l_authentification[' UNION SELECT userid, password FROM users ---x]
+FAILED TIWAP/tests/test_sqli_regression.py::test_apostrophe_dans_le_nom_ne_provoque_pas_d_erreur_sql
+4 failed, 2 passed in 0.02s

@@ -1,0 +1,34 @@
+global:
+  checkNewVersion: false
+  sendAnonymousUsage: false
+
+log:
+  # DEBUG a servi au diagnostic (phases 1 à 6) ; INFO pour le fonctionnement courant
+  level: INFO
+
+accessLog: {}
+
+api:
+  dashboard: true
+  # Laboratoire uniquement : le port 8080 est publié sur 127.0.0.1 seulement.
+  # En production : insecure: false, dashboard derrière un router HTTPS
+  # avec authentification, accessible depuis un réseau d'administration ou un VPN.
+  insecure: true
+
+entryPoints:
+  web:
+    address: ":80"
+
+  websecure:
+    address: ":443"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false
+    network: frontend
+
+  # Phases 7-8 : certificats, options TLS et middlewares partagés
+  file:
+    directory: /etc/traefik/dynamic
+    watch: true
